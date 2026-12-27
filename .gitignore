@@ -1,0 +1,12 @@
+# Node / Python
+node_modules/
+__pycache__/
+*.pyc
+.venv/
+venv/
+dist/
+build/
+.env
+*.db
+*.sqlite
+.DS_Store
