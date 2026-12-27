@@ -18,7 +18,7 @@ import {
   Sparkles,
   Zap,
 } from 'lucide-react';
-import { api } from '../api';
+import { API_ORIGIN, api } from '../api';
 import type {
   AgentRun,
   ProblemBrief,
@@ -109,7 +109,7 @@ export function WorkspaceView({
         setLoading(false);
 
         if (data.status === 'running') {
-          es = new EventSource(`/api/runs/${activeRunId}/stream`);
+          es = new EventSource(`${API_ORIGIN}/api/runs/${activeRunId}/stream`);
           es.onmessage = async (evt) => {
             try {
               const payload = JSON.parse(evt.data);
