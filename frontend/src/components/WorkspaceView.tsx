@@ -201,8 +201,8 @@ export function WorkspaceView({
       );
       setActionMsg(
         `Created ${res.created_issues.length} ${
-          res.mode === 'github_live' ? 'live GitHub' : 'simulated GitHub'
-        } issues!`
+          res.mode === 'github_live' ? 'GitHub' : 'workspace backlog'
+        } issue(s)!`
       );
       loadSubmissions();
     } catch (err) {
@@ -321,7 +321,7 @@ export function WorkspaceView({
                       {run.problem_brief?.theme_category || 'Processing'}
                     </span>
                     <span className="rounded-full border border-slate-700 bg-slate-800 px-2.5 py-0.5 text-[11px] text-slate-300">
-                      {run.mode === 'live_gemini' ? 'Live Gemini Mode' : 'Smart Demo Mode'}
+                      {run.mode === 'live_gemini' ? 'Gemini 2.0 Flash' : 'LangGraph Engine'}
                     </span>
                   </div>
                   <h1 className="mt-2 text-xl font-bold text-white sm:text-2xl">
@@ -907,14 +907,26 @@ export function WorkspaceView({
                   <div className="space-y-4 rounded-2xl border border-slate-800 bg-slate-950/60 p-5">
                     <h3 className="text-sm font-semibold text-white">Execution Target</h3>
 
-                    <label className="flex items-center gap-2 text-xs text-slate-300">
-                      <input
-                        type="checkbox"
-                        checked={simulateGithub}
-                        onChange={(e) => setSimulateGithub(e.target.checked)}
-                      />
-                      <span>Use Simulated GitHub Mode (safe for live demo without repo token)</span>
-                    </label>
+                    <div className="space-y-2">
+                      <label className="flex cursor-pointer items-center gap-2 text-xs text-slate-300">
+                        <input
+                          type="radio"
+                          name="execTarget"
+                          checked={!simulateGithub}
+                          onChange={() => setSimulateGithub(false)}
+                        />
+                        <span>Push to GitHub Repository Issues (GitHub API)</span>
+                      </label>
+                      <label className="flex cursor-pointer items-center gap-2 text-xs text-slate-300">
+                        <input
+                          type="radio"
+                          name="execTarget"
+                          checked={simulateGithub}
+                          onChange={() => setSimulateGithub(true)}
+                        />
+                        <span>Save to Local Project Backlog (Workspace Only)</span>
+                      </label>
+                    </div>
 
                     {!simulateGithub && (
                       <div className="space-y-3 pt-2">

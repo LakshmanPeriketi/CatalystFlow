@@ -66,15 +66,15 @@ export function Navbar({ currentView, onNavigate, settings }: NavbarProps) {
             className={`hidden items-center gap-1.5 rounded-full border px-2.5 py-1 text-xs font-medium sm:flex ${
               settings?.gemini_configured
                 ? 'border-emerald-500/30 bg-emerald-500/10 text-emerald-300'
-                : 'border-amber-500/30 bg-amber-500/10 text-amber-300'
+                : 'border-indigo-500/30 bg-indigo-500/10 text-indigo-300'
             }`}
           >
             <span
               className={`h-1.5 w-1.5 rounded-full ${
-                settings?.gemini_configured ? 'bg-emerald-400 animate-pulse' : 'bg-amber-400'
+                settings?.gemini_configured ? 'bg-emerald-400 animate-pulse' : 'bg-indigo-400'
               }`}
             />
-            {settings?.gemini_configured ? 'Live Gemini AI' : 'Smart Demo Mode'}
+            {settings?.gemini_configured ? 'Gemini 2.0 Flash' : 'LangGraph Engine'}
           </div>
         </div>
       </div>
